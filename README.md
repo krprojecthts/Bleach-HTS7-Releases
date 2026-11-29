@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/krprojecthts/Bleach-HTS7-Releases?include_prereleases&label=DOWNLOAD&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
+  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><img alt="Download" src="https://img.shields.io/github/v/release/krprojecthts/Bleach-HTS7-Releases?include_prereleases&label=DOWNLOAD&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
   <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/krprojecthts/Bleach-HTS7-Releases/total?label=DOWNLOADS&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
   <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011%20x64-f4eedc?style=for-the-badge&labelColor=141c34">
   <a href="LICENSE"><img alt="License: All Rights Reserved" src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-c8163c?style=for-the-badge&labelColor=141c34"></a>
@@ -20,7 +20,7 @@
 by <b>@KRISCHENN</b> &amp; <b>@LAINTHEWIRED</b></p>
 
 <p align="center">
-  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/latest"><b>⬇ Download the latest release</b></a> ·
+  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><b>⬇ Download the latest release</b></a> ·
   <a href="https://krprojecthts.github.io/Bleach-HTS7-Releases/"><b>Website</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="https://discord.gg/qJt89H2NCR"><b>Report a bug</b></a>
@@ -64,7 +64,7 @@ The same scripted battle rendered twice by the port, frame for frame: on the lef
 
 **Needs:** 64-bit Windows 10 or 11 and a graphics driver with Vulkan (any recent NVIDIA, AMD or Intel driver). The Visual C++ runtime is included.
 
-1. **Download** the `.zip` from the [latest release](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/latest) (no GitHub account needed) and extract it to its own folder, for example `C:\Games\BLEACH HTS7 PC\`. Do not run it from inside the zip.
+1. **Download** the `.zip` from the [latest release](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02) (no GitHub account needed) and extract it to its own folder, for example `C:\Games\BLEACH HTS7 PC\`. Do not run it from inside the zip.
 2. **Add your game files.** Put your **decrypted `EBOOT.BIN`** of UCJS-10110 in the `game\` folder. `game\README.txt` explains how to get it with PPSSPP (*Settings ▸ Tools ▸ Developer tools ▸ Dump decrypted EBOOT.BIN on game boot*). Keep your **disc image (`.iso`)** anywhere.
 3. **Play.** Double-click `BleachNative.exe`. On the first start the **DISC SETUP** screen asks for your `.iso` and checks both files: a disc image with the game's 1.01 update is best, and the original disc works too. Press START to launch.
 

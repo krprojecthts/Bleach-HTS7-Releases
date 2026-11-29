@@ -169,7 +169,7 @@ footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
       <p>Native Windows 10/11 x64 · Vulkan · bring your own UCJS-10110 disc image and decrypted EBOOT.BIN (neither is included). The package includes the game's Hell Verse additional data (.EDAT) for Shuren.</p>
     </div>
     <div class="actions">
-      <a id="rel-download" class="btn primary" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/latest">⬇ Download</a>
+      <a id="rel-download" class="btn primary" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">⬇ Download</a>
       <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases">All releases</a>
     </div>
   </div>
@@ -209,7 +209,7 @@ footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
     <img class="banner" src="media/section_install.png" alt="Install" width="1600" height="150">
     <div class="panel install">
       <ol>
-        <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/latest">latest release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
+        <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">latest release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
         <li><b>Add your game files.</b> Put your decrypted <code>EBOOT.BIN</code> of UCJS-10110 in the <code>game\</code> folder (<code>game\README.txt</code> explains how to dump it with PPSSPP). Keep your disc image (<code>.iso</code>) anywhere.</li>
         <li><b>Play.</b> Double-click <code>BleachNative.exe</code>. The DISC SETUP screen asks for your <code>.iso</code> and checks both files; press START to launch.</li>
       </ol>
@@ -259,7 +259,7 @@ footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
 
 // The latest release from the public repository's GitHub Releases API (the same one the game's updater asks).
 (function () {
-  var api = 'https://api.github.com/repos/krprojecthts/Bleach-HTS7-Releases/releases/latest';
+  var api = 'https://api.github.com/repos/krprojecthts/Bleach-HTS7-Releases/releases/tags/v1.02';
   var title = document.getElementById('rel-title'), meta = document.getElementById('rel-meta'), dl = document.getElementById('rel-download');
   fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
     if (!r.ok) throw new Error(r.status);
