@@ -142,6 +142,23 @@ footer .wrap { padding: 16px; display: flex; gap: 14px; flex-wrap: wrap; align-i
 footer .credit { color: #f8f8f8; font-weight: 600; text-shadow: 0 0 2px #101014, 1px 1px 0 #101014; }
 footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
 @media (prefers-reduced-motion: reduce) { #particles { display: none; } html { scroll-behavior: auto; } }
+
+/* The base-build notice: a framed panel like the rest, the feature cards' diamond, a slow gold glow. */
+.notice {
+  margin: 22px auto 0; padding: 18px 26px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+  border-color: var(--gold-light); box-shadow: inset 0 0 0 1px var(--crimson), 0 0 18px rgba(200,22,60,.25);
+  animation: notice-glow 3.2s ease-in-out infinite;
+}
+.notice .icon {
+  width: 34px; height: 34px; transform: rotate(45deg); margin: 0 8px; border: 3px solid var(--gold-light);
+  background: radial-gradient(circle, #f4eedc 0 12%, var(--crimson) 13% 55%, var(--ember) 56%); box-shadow: 0 0 0 2px #100a08;
+}
+.notice h2 { margin: 0 0 6px; font: 700 22px/1.25 Georgia, serif; letter-spacing: 1px; color: var(--gold-light); }
+.notice p { margin: 0; color: #e8dccb; }
+.notice strong { color: var(--ivory); }
+@keyframes notice-glow { 50% { box-shadow: inset 0 0 0 1px var(--crimson), 0 0 28px rgba(242,204,106,.35); } }
+@media (max-width: 720px) { .notice { grid-template-columns: 1fr; gap: 12px; padding: 16px 18px; } .notice .icon { margin: 4px 6px; } }
+@media (prefers-reduced-motion: reduce) { .notice { animation: none; } }
 </style>
 </head>
 <body>
@@ -158,6 +175,16 @@ footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
 </header>
 
 <main class="wrap">
+  <div class="panel notice" role="note" aria-label="Install the v1.02 base build first">
+    <div class="icon" aria-hidden="true"></div>
+    <div>
+      <h2>New here? Install the v1.02 base build first</h2>
+      <p><strong>Do not install the patch files (v1.02.5 or later) by themselves.</strong> Download the full
+        <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><strong>v1.02 base build</strong></a> first,
+        then update inside the game: <strong>PC Settings -&gt; Check for Updates</strong>. Your saves, settings and replays are kept.</p>
+    </div>
+  </div>
+
   <div class="hero"><img src="media/hero_banner.png" alt="BLEACH: Heat the Soul 7 PC Project" width="1600" height="600"></div>
   <h1 class="title">BLEACH: Heat the Soul 7 PC Project</h1>
   <p class="subtitle">A native Windows port of the PSP game, made by static recompilation — by @KRISCHENN &amp; @LAINTHEWIRED.</p>
