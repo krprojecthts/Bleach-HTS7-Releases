@@ -134,7 +134,7 @@ header nav a:hover { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
 .news ul { list-style: none; margin: 8px 0 14px; padding: 0; }
 .news li { padding: 7px 0; border-bottom: 1px solid rgba(216,184,102,.28); font-size: 16px; line-height: 1.4; }
 .news .btn { margin-top: auto; font-size: 16px; }
-.news .yt { margin-top: 10px; font-size: 15px; text-align: center; }
+.news .yt { margin-top: auto; font-size: 15px; text-align: center; }
 
 /* ---- the main menu: plaques at the left, the open section's window at the right */
 .menu { margin-top: 48px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -264,10 +264,10 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
     <div>
       <h2>New here? Install the v1.02 base build first</h2>
       <p><strong>Do not install the patch files (v1.02.5 or later) by themselves.</strong> Download the full
-        <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><strong>v1.02 base build</strong></a> first,
+        <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip"><strong>v1.02 base build</strong></a> first,
         then update inside the game: <strong>PC Settings -&gt; Check for Updates</strong>. Your saves, settings and replays are kept.</p>
     </div>
-    <a class="btn go" data-base href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">Download v1.02</a>
+    <a class="btn go" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip">Download v1.02</a>
   </div>
 
   <picture class="hero" style="display:block">
@@ -284,11 +284,10 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
     </div>
     <div class="get" id="download">
       <h2 id="rel-title">The v1.02 base build</h2>
-      <p id="rel-meta" class="meta">Checking GitHub Releases…</p>
+      <p id="rel-meta" class="meta">v1.02 · Nov 22, 2026 · .zip, 239 MB</p>
       <p class="needs">Native Windows 10/11 x64 · Vulkan · bring your own UCJS-10110 disc image and decrypted EBOOT.BIN (neither is included). The package includes the game's Hell Verse additional data (.EDAT) for Shuren.</p>
       <div class="actions">
-        <a id="rel-download" class="btn go" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">Download v1.02 base build</a>
-        <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases">All releases</a>
+        <a id="rel-download" class="btn go" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip">Download v1.02 base build</a>
       </div>
     </div>
   </div>
@@ -324,8 +323,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
           <li>Active Tag, and Soul Burst in tag battles</li>
           <li>Friends, duels, Factions and voice chat</li>
         </ul>
-        <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.03">v1.03 release notes</a>
-        <p class="yt"><a href="https://www.youtube.com/watch?v=1z1Xd41yvYg" target="_blank" rel="noopener">Watch on YouTube</a></p>
+        <p class="yt"><a class="btn" href="https://www.youtube.com/watch?v=1z1Xd41yvYg" target="_blank" rel="noopener">Watch on YouTube</a></p>
       </aside>
     </div>
   </section>
@@ -357,7 +355,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
             <div><h3><span class="dia"></span>Replay Theater</h3><p>Save any battle from its results screen with SELECT, play it back from the REPLAYS card, and export it straight to an MP4 video.</p></div>
             <div><h3><span class="dia"></span>Training suite</h3><p>Frame data, input display, dummy recording and playback, Ghost Sparring, playback speed down to 10%, and instant position reset.</p></div>
             <div><h3><span class="dia"></span>Battle Royale, restored</h3><p>Four-player Battle Royale on every versus stage, with each fighter's alternate colours.</p></div>
-            <div><h3><span class="dia"></span>Automatic updates</h3><p>Checks GitHub Releases at start and sends nothing about you. A newer release shows a quiet pill on the main menu. The download is verified (size and SHA-256) before it installs, and saves and settings are never touched.</p></div>
+            <div><h3><span class="dia"></span>Automatic updates</h3><p>Checks for updates at start and sends nothing about you. A newer release shows a quiet pill on the main menu. The download is verified (size and SHA-256) before it installs, and saves and settings are never touched.</p></div>
             <div><h3><span class="dia"></span>PC controls &amp; mods</h3><p>XInput and keyboard with remapping and button icons, a BGM Jukebox with custom soundtrack packs, and built-in texture dumping with HD replacement.</p></div>
           </div>
         </div>
@@ -392,7 +390,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
         <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>Install</h2></div>
         <div class="window"><span class="fret" aria-hidden="true"></span>
           <ol class="steps">
-            <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">v1.02 base release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
+            <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip">v1.02 base release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
             <li><b>Add your game files.</b> Put your decrypted <code>EBOOT.BIN</code> of UCJS-10110 in the <code>game\</code> folder (<code>game\README.txt</code> explains how to dump it with PPSSPP). Keep your disc image (<code>.iso</code>) anywhere.</li>
             <li><b>Play.</b> Double-click <code>BleachNative.exe</code>. The DISC SETUP screen asks for your <code>.iso</code> and checks both files; press START to launch.</li>
           </ol>
@@ -433,7 +431,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
 <footer class="bar" id="legal"><div>
   <div class="wrap">
     <span class="credit">BLEACH: Heat the Soul INFINITY · @KRISCHENN &amp; @LAINTHEWIRED</span>
-    <span class="legal">© 2026 @KRISCHENN &amp; @LAINTHEWIRED. All Rights Reserved. See the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/blob/main/LICENSE">LICENSE</a>.
+    <span class="legal">© 2026 @KRISCHENN &amp; @LAINTHEWIRED. All Rights Reserved. See the <a href="LICENSE.txt">LICENSE</a>.
       BLEACH © Tite Kubo / Shueisha. BLEACH: Heat the Soul 7 © Sony Interactive Entertainment / Eighting. This is an unofficial fan project, not affiliated with or endorsed by them. No disc image or EBOOT is distributed; the release package's Hell Verse additional data (.EDAT) remains its owners' property.</span>
   </div>
 </div></footer>
@@ -487,24 +485,7 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   addEventListener('popstate', function () { fromHash(false); });
   open('features'); fromHash(true);
 })();
-// The base release, read from the public repository's GitHub Releases API (the same one the game's updater asks).
-(function () {
-  var api = 'https://api.github.com/repos/krprojecthts/Bleach-HTS7-Releases/releases/tags/v1.02';
-  var title = document.getElementById('rel-title'), meta = document.getElementById('rel-meta'), dl = document.getElementById('rel-download');
-  fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (rel) {
-    title.textContent = rel.name || rel.tag_name;
-    var date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-    var assets = (rel.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); });
-    var asset = assets[0] || (rel.assets || [])[0];
-    meta.textContent = rel.tag_name + (date ? ' · ' + date : '') + (asset ? ' · ' + asset.name + ' (' + (asset.size / 1048576).toFixed(0) + ' MB)' : '');
-    if (asset) [dl, document.querySelector('[data-base]')].forEach(function (a) { a.href = asset.browser_download_url; });
-  }).catch(function () {
-    meta.textContent = 'See the releases page for the latest version.';
-  });
-})();
+
 </script>
 </body>
 </html>

@@ -6,11 +6,11 @@
 > **New here? Install the v1.02 base build first.** Do not install the patch files (v1.02.5 or later) by themselves.
 > Download the full v1.02 base build, then update inside the game: **PC Settings -> Check for Updates**. Your saves, settings and replays are kept.
 >
-> ### [⬇ Download the v1.02 base build](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02)
+> ### [⬇ Download the v1.02 base build](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip)
 
 <p align="center">
-  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><img alt="Download" src="https://img.shields.io/github/v/release/krprojecthts/Bleach-HTS7-Releases?include_prereleases&label=DOWNLOAD&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
-  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/krprojecthts/Bleach-HTS7-Releases/total?label=DOWNLOADS&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
+  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip"><img alt="Download" src="https://img.shields.io/badge/DOWNLOAD-v1.02-d8b866?style=for-the-badge&labelColor=141c34"></a>
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/krprojecthts/Bleach-HTS7-Releases/total?label=DOWNLOADS&style=for-the-badge&color=d8b866&labelColor=141c34">
   <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011%20x64-f4eedc?style=for-the-badge&labelColor=141c34">
   <a href="LICENSE"><img alt="License: All Rights Reserved" src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-c8163c?style=for-the-badge&labelColor=141c34"></a>
 </p>
@@ -26,7 +26,7 @@
 by <b>@KRISCHENN</b> &amp; <b>@LAINTHEWIRED</b></p>
 
 <p align="center">
-  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><b>⬇ Download the latest release</b></a> ·
+  <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip"><b>⬇ Download the v1.02 base build</b></a> ·
   <a href="https://krprojecthts.github.io/Bleach-HTS7-Releases/"><b>Website</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="https://discord.gg/qJt89H2NCR"><b>Report a bug</b></a>
@@ -47,7 +47,7 @@ by <b>@KRISCHENN</b> &amp; <b>@LAINTHEWIRED</b></p>
 | 🎬 **Replay Theater with MP4 export** | Press SELECT on any results screen to save the battle. The REPLAYS card plays it back and exports it straight to an MP4 video. |
 | 🥋 **Training Mode suite** | Frame data (startup, active, recovery, advantage), input display, dummy recording and playback, Ghost Sparring, playback speed from 100% down to 10%, and instant position reset. |
 | 👥 **Battle Royale, restored** | Four-player Battle Royale on every versus stage, with each fighter's alternate colours. |
-| 🔄 **Automatic updates** | At start the game checks this repository's GitHub Releases in the background and sends nothing about you. A newer release shows a quiet pill on the main menu. *PC Settings ▸ Check for Updates* verifies the download (size and SHA-256), installs it and restarts. Saves, settings and replays are never touched. |
+| 🔄 **Automatic updates** | At start the game checks for updates in the background and sends nothing about you. A newer release shows a quiet pill on the main menu. *PC Settings ▸ Check for Updates* verifies the download (size and SHA-256), installs it and restarts. Saves, settings and replays are never touched. |
 | 🎮 **PC controls** | XInput controllers and keyboard, remappable, with PlayStation, Xbox or PC button icons. Western menu layout (cross confirms). |
 | 🎵 **Your own music** | BGM Jukebox and custom soundtrack packs. |
 | 🧩 **Texture mods** | Built-in texture dumping and HD replacement (Extra ▸ △ Texture Mods). |
@@ -70,11 +70,11 @@ The same scripted battle rendered twice by the port, frame for frame: on the lef
 
 **Needs:** 64-bit Windows 10 or 11 and a graphics driver with Vulkan (any recent NVIDIA, AMD or Intel driver). The Visual C++ runtime is included.
 
-1. **Download** the `.zip` from the [latest release](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02) (no GitHub account needed) and extract it to its own folder, for example `C:\Games\BLEACH HTS7 PC\`. Do not run it from inside the zip.
+1. **Download** the `.zip` from the [v1.02 base release](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/download/v1.02/BLEACH.-.Heat.The.Soul.7.PC.Public.Release.v1.02.zip) (no GitHub account needed) and extract it to its own folder, for example `C:\Games\BLEACH HTS7 PC\`. Do not run it from inside the zip.
 2. **Add your game files.** Put your **decrypted `EBOOT.BIN`** of UCJS-10110 in the `game\` folder. `game\README.txt` explains how to get it with PPSSPP (*Settings ▸ Tools ▸ Developer tools ▸ Dump decrypted EBOOT.BIN on game boot*). Keep your **disc image (`.iso`)** anywhere.
 3. **Play.** Double-click `BleachNative.exe`. On the first start the **DISC SETUP** screen asks for your `.iso` and checks both files: a disc image with the game's 1.01 update is best, and the original disc works too. Press START to launch.
 
-`QUICKSTART.txt` in the release covers controls, settings, online play, replays, training tools and troubleshooting. Updating is automatic (see above), or extract a newer release over the old folder. Your saves stay in `memstick\`.
+`QUICKSTART.txt` in the release covers controls, settings, online play, replays, training tools and troubleshooting. Updating is automatic (see above). Your saves stay in `memstick\`.
 
 <br>
 
