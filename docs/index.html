@@ -32,7 +32,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body { margin: 0; color: var(--ivory); background: var(--night); font: 17px/1.55 var(--label); overflow-x: hidden; }
 /* The wallpaper: a pool of blue, one thin ring, the wave weave along the foot. */
 .wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 78% 30%, #17649f 0, #0a2f55 45%, var(--night) 100%); }
-.wall canvas, .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero { position: relative; }
 /* A light that runs slowly round the ring. */
 .wall i { position: absolute; width: 900px; height: 900px; right: -180px; top: -120px; border-radius: 50%; animation: turn 48s linear infinite; background: conic-gradient(from 0deg, transparent 0 78%, #bfe6ff 99%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
@@ -266,7 +265,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"><i></i><div class="waves"></div><canvas data-petals="22"></canvas></div>
+<div class="wall" aria-hidden="true"><i></i><div class="waves"></div></div>
 
 <header class="bar"><div>
   <div class="wrap">
@@ -294,7 +293,6 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   <picture class="hero" style="display:block">
     <source media="(max-width: 640px)" srcset="media/infinity/banner_phone.jpg" width="1100" height="758">
     <img src="media/infinity/banner_wide.jpg" alt="BLEACH: Heat the Soul INFINITY" width="1920" height="600">
-    <canvas data-petals="12" aria-hidden="true"></canvas>
   </picture>
 
   <div class="plate identity">
@@ -540,26 +538,6 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   });
   show(); if (want) run();
 })();
-
-// Cherry petals on the wind, as on the main menu (hle_menu_look.inl). None with reduced motion.
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var all = [].slice.call(document.querySelectorAll('[data-petals]')).map(function (c) { return { c: c, g: c.getContext('2d'), n: +c.dataset.petals, w: 0, h: 0 }; });
-  function size() { all.forEach(function (o) { var d = Math.min(2, devicePixelRatio || 1); o.w = o.c.clientWidth; o.h = o.c.clientHeight; o.c.width = o.w * d; o.c.height = o.h * d; o.g.setTransform(d, 0, 0, d, 0, 0); }); }
-  addEventListener('resize', size); addEventListener('load', size); size();
-  function draw(o, t) {
-    var g = o.g; g.clearRect(0, 0, o.w, o.h);
-    for (var i = 0; i < o.n; i++) {
-      var depth = i % 6 === 5 ? 1.5 : .6 + .5 * (i * .37 % 1), run = o.h + 80, fall = (t * (30 + 9 * (i * 1.7 % 3)) * depth + i * 197) % run;
-      var x = (i * 223.7 % (o.w + 200)) + 40 * Math.sin(t * .55 + i * 1.9) - fall * .16, r = 8.5 * depth, roll = .45 + .55 * Math.abs(Math.cos(t * (.7 + .06 * i) + i));
-      g.save(); g.translate(x, fall - 40); g.rotate(t * (.35 + .03 * i) + i * 1.3); g.scale(roll, 1); g.globalAlpha = Math.min(.8, .34 + .32 * depth);
-      g.fillStyle = i % 3 ? '#ffd9e5' : '#fff1f6'; g.beginPath(); g.moveTo(0, r); g.bezierCurveTo(r, r * .3, r * .7, -r, r * .2, -r); g.lineTo(0, -r * .7); g.lineTo(-r * .2, -r); g.bezierCurveTo(-r * .7, -r, -r, r * .3, 0, r); g.fill(); g.restore();
-    }
-  }
-  (function step(ms) { all.forEach(function (o) { var r = o.c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) draw(o, (ms || 0) / 1000 + 60); }); requestAnimationFrame(step); })();
-})();
-
-
 </script>
 </body>
 </html>
