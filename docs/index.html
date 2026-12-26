@@ -32,8 +32,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body { margin: 0; color: var(--ivory); background: var(--night); font: 17px/1.55 var(--label); overflow-x: hidden; }
 /* The wallpaper: a pool of blue, one thin ring, the wave weave along the foot. */
 .wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 78% 30%, #17649f 0, #0a2f55 45%, var(--night) 100%); }
+.wall canvas, .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero { position: relative; }
+/* A light that runs slowly round the ring. */
+.wall i { position: absolute; width: 900px; height: 900px; right: -180px; top: -120px; border-radius: 50%; animation: turn 48s linear infinite; background: conic-gradient(from 0deg, transparent 0 78%, #bfe6ff 99%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes drift { to { transform: translate3d(-62px, 31px, 0); } }
+@keyframes gleam { 0%, 60% { transform: translateX(-160%) skewX(-24deg); } 100% { transform: translateX(560%) skewX(-24deg); } }
 .wall::before { content: ""; position: absolute; width: 900px; height: 900px; right: -180px; top: -120px; border-radius: 50%; border: 1px solid rgba(232,244,255,.32); outline: 1px solid rgba(232,244,255,.12); outline-offset: 12px; }
-.wall::after { content: ""; position: absolute; inset: 0; opacity: .07; background: url("media/infinity/waves.png") 0 0 / 62px 31px; -webkit-mask-image: linear-gradient(transparent 35%, #000); mask-image: linear-gradient(transparent 35%, #000); }
+.waves { position: absolute; inset: 0; opacity: .08; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 35%, #000); mask-image: linear-gradient(transparent 35%, #000); }
+.waves::before { content: ""; position: absolute; inset: -31px -62px 0 0; background: url("media/infinity/waves.png") 0 0 / 62px 31px; animation: drift 14s linear infinite; }
 a { color: #ffe08e; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, .compare:focus-within { outline: 3px solid #8fe6ff; outline-offset: 3px; }
 img { max-width: 100%; height: auto; display: block; }
@@ -58,6 +66,7 @@ header .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; 
 header nav { display: flex; gap: 4px; margin-left: auto; }
 header nav a { color: var(--ivory); text-decoration: none; padding: 8px 12px; font-size: 16px; }
 header nav a:hover { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
+@media (max-width: 1150px) { header .wrap { gap: 12px; } header nav { gap: 0; } header nav a { padding: 8px 9px; font-size: 15px; } }
 
 /* ---- plates and windows */
 .plate { background: linear-gradient(var(--navy-top), var(--navy-deep)); border-top: 3px solid var(--gold); box-shadow: inset 0 1px 0 var(--gold-light), 0 0 0 1px var(--lacquer), 0 8px 22px rgba(0,0,0,.45); }
@@ -155,6 +164,8 @@ header nav a:hover { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
   background-blend-mode: soft-light, normal;
 }
 .plaque .n { margin-left: auto; align-self: stretch; display: grid; place-items: center; min-width: 52px; padding: 0 10px 0 18px; color: var(--ink); text-shadow: none; background: linear-gradient(var(--washi), var(--washi-low)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); }
+.plaque { position: relative; overflow: hidden; }
+.plaque[aria-selected="true"]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent); animation: gleam 5s ease-in-out infinite; pointer-events: none; }
 .plaque:hover { filter: brightness(1.15); }
 .plaque[aria-selected="true"] { outline: 2px solid var(--gold-light); outline-offset: 1px; filter: brightness(1.18); }
 .fig { display: none; }
@@ -201,6 +212,13 @@ header nav a:hover { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
 .maker .role { color: #f4d68e; font: 700 17px var(--display); margin: 2px 0 8px; }
 .maker img { position: absolute; right: 0; top: 0; width: 250px; height: 100%; object-fit: cover; object-position: 50% 8%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
 
+/* ---- the song: a note in the header, struck through while it is silent */
+.song { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; color: #9aa3bd; background: none; border: 1px solid rgba(214,178,98,.55); }
+.song:hover { color: #fff; background: linear-gradient(90deg, #2c9be4, #0a4e96); }
+.song svg { width: 24px; height: 24px; display: block; }
+.song.on { color: var(--gold-light); border-color: var(--gold-light); } .song.on .slash { display: none; }
+html:not(.js) .song { display: none; }
+
 footer.bar { margin-top: 64px; filter: drop-shadow(0 -1px 0 var(--gold-light)) drop-shadow(0 -2px 0 var(--gold)) drop-shadow(0 -1px 0 var(--bronze)); }
 footer.bar > div { clip-path: polygon(0 0, 62% 0, calc(62% + 12px) 12px, 100% 12px, 100% 100%, 0 100%); padding: 24px 0 26px; }
 footer .wrap { display: grid; gap: 8px; }
@@ -210,7 +228,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
 @media (max-width: 960px) {
   header .wrap { flex-wrap: wrap; gap: 0 16px; padding-top: 8px; padding-bottom: 18px; }
   .brand { padding-bottom: 4px; }
-  header nav { margin-left: -10px; flex-wrap: wrap; }
+  header nav { margin-left: -10px; flex-wrap: wrap; order: 3; width: 100%; } .song { margin-left: auto; }
   header nav a { padding: 6px 10px; }
   header.bar { position: static; }
   html { scroll-padding-top: 12px; }
@@ -244,11 +262,11 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   .js .rail [role=tablist] { grid-template-columns: minmax(0, 1fr); }
   .channel .go { overflow-wrap: anywhere; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"></div>
+<div class="wall" aria-hidden="true"><i></i><div class="waves"></div><canvas data-petals="22"></canvas></div>
 
 <header class="bar"><div>
   <div class="wrap">
@@ -257,6 +275,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
       <a href="#download">Download</a><a href="#features">Features</a><a href="#compare">PSP vs PC</a>
       <a href="#install">Install</a><a href="#community">Community</a><a href="#creators">Creators</a>
     </nav>
+    <button class="song" id="song" type="button" aria-pressed="false" aria-label="Music" title="Music: off"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4.6 20 2v13.6a3.1 2.6 0 1 1-2-2.4V6.9l-7 1.7v9.9a3.1 2.6 0 1 1-2-2.4z"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 </div></header>
 
@@ -275,6 +294,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   <picture class="hero" style="display:block">
     <source media="(max-width: 640px)" srcset="media/infinity/banner_phone.jpg" width="1100" height="758">
     <img src="media/infinity/banner_wide.jpg" alt="BLEACH: Heat the Soul INFINITY" width="1920" height="600">
+    <canvas data-petals="12" aria-hidden="true"></canvas>
   </picture>
 
   <div class="plate identity">
@@ -315,7 +335,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   <section class="media" aria-labelledby="h-stream">
     <div class="head"><span class="dia" aria-hidden="true"></span><h2 id="h-stream">A look at the v1.03 update</h2></div>
     <div class="stream">
-      <div class="tv"><iframe src="https://www.youtube-nocookie.com/embed/1z1Xd41yvYg?rel=0" title="BLEACH: Heat The Soul INFINITY ∞ A look at the NEW v1.03 Update!" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="tv"><iframe src="https://www.youtube-nocookie.com/embed/1z1Xd41yvYg?rel=0&amp;enablejsapi=1" title="BLEACH: Heat The Soul INFINITY ∞ A look at the NEW v1.03 Update!" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <aside class="plate news">
         <h3>New in v1.03</h3>
         <ul>
@@ -430,6 +450,8 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   </div>
 </main>
 
+<audio id="theme" src="media/infinity/menu_theme.mp3" loop preload="none"></audio>
+
 <footer class="bar" id="legal"><div>
   <div class="wrap">
     <span class="credit">BLEACH: Heat the Soul INFINITY · @KRISCHENN &amp; @LAINTHEWIRED</span>
@@ -487,6 +509,56 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   addEventListener('popstate', function () { fromHash(false); });
   open('features'); fromHash(true);
 })();
+
+// The menu song. Browsers allow sound only after a click, tap or key press, so it starts with the first one.
+// The button turns it off and the choice is kept. It waits while the video plays or the page is out of sight.
+(function () {
+  var a = document.getElementById('theme'), b = document.getElementById('song'), tv = document.querySelector('.tv iframe');
+  var want = true, video = false, armed = true, level = .35, fade = 0;
+  try { want = localStorage.getItem('music') !== 'off'; } catch (e) {}
+  function show() { var on = want && !a.paused; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = !want ? 'Music: off' : video ? 'Music: paused for the video' : on ? 'Music: on (Aizen\u2019s Hall)' : 'Music: click to play'; }
+  function run() {
+    if (want && !video && !document.hidden) {
+      var p = a.play(); if (a.volume === 0 || a.paused) a.volume = 0;
+      if (p) p.then(function () { armed = false; clearInterval(fade); fade = setInterval(function () { a.volume = Math.min(level, a.volume + .02); if (a.volume >= level) clearInterval(fade); }, 50); show(); }, show);
+    } else { clearInterval(fade); a.pause(); a.volume = 0; show(); }
+  }
+  a.volume = 0;
+  b.addEventListener('click', function () {
+    want = !want || a.paused && !video; try { localStorage.setItem('music', want ? 'on' : 'off'); } catch (e) {} armed = false; run();
+  });
+  ['pointerup', 'keydown'].forEach(function (n) { addEventListener(n, function (e) { if (armed && want && !b.contains(e.target)) run(); }); });
+  document.addEventListener('visibilitychange', function () { if (!armed) run(); });
+  function listen() { tv.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', 'https://www.youtube-nocookie.com'); }
+  tv.addEventListener('load', function () { var n = 0, k = setInterval(function () { listen(); if (++n > 8) clearInterval(k); }, 500); });
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.youtube-nocookie.com') return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    var s = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState;
+    if (s === undefined || s === null) return;
+    var now = s === 1 || s === 3; if (now !== video) { video = now; if (!armed || video) run(); }
+  });
+  show(); if (want) run();
+})();
+
+// Cherry petals on the wind, as on the main menu (hle_menu_look.inl). None with reduced motion.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var all = [].slice.call(document.querySelectorAll('[data-petals]')).map(function (c) { return { c: c, g: c.getContext('2d'), n: +c.dataset.petals, w: 0, h: 0 }; });
+  function size() { all.forEach(function (o) { var d = Math.min(2, devicePixelRatio || 1); o.w = o.c.clientWidth; o.h = o.c.clientHeight; o.c.width = o.w * d; o.c.height = o.h * d; o.g.setTransform(d, 0, 0, d, 0, 0); }); }
+  addEventListener('resize', size); addEventListener('load', size); size();
+  function draw(o, t) {
+    var g = o.g; g.clearRect(0, 0, o.w, o.h);
+    for (var i = 0; i < o.n; i++) {
+      var depth = i % 6 === 5 ? 1.5 : .6 + .5 * (i * .37 % 1), run = o.h + 80, fall = (t * (30 + 9 * (i * 1.7 % 3)) * depth + i * 197) % run;
+      var x = (i * 223.7 % (o.w + 200)) + 40 * Math.sin(t * .55 + i * 1.9) - fall * .16, r = 8.5 * depth, roll = .45 + .55 * Math.abs(Math.cos(t * (.7 + .06 * i) + i));
+      g.save(); g.translate(x, fall - 40); g.rotate(t * (.35 + .03 * i) + i * 1.3); g.scale(roll, 1); g.globalAlpha = Math.min(.8, .34 + .32 * depth);
+      g.fillStyle = i % 3 ? '#ffd9e5' : '#fff1f6'; g.beginPath(); g.moveTo(0, r); g.bezierCurveTo(r, r * .3, r * .7, -r, r * .2, -r); g.lineTo(0, -r * .7); g.lineTo(-r * .2, -r); g.bezierCurveTo(-r * .7, -r, -r, r * .3, 0, r); g.fill(); g.restore();
+    }
+  }
+  (function step(ms) { all.forEach(function (o) { var r = o.c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) draw(o, (ms || 0) / 1000 + 60); }); requestAnimationFrame(step); })();
+})();
+
 
 </script>
 </body>
