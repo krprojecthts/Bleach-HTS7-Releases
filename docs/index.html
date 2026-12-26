@@ -275,7 +275,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
       <a href="#download">Download</a><a href="#features">Features</a><a href="#compare">PSP vs PC</a>
       <a href="#install">Install</a><a href="#community">Community</a><a href="#creators">Creators</a>
     </nav>
-    <button class="song" id="song" type="button" aria-pressed="false" aria-label="Music" title="Music: off"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4.6 20 2v13.6a3.1 2.6 0 1 1-2-2.4V6.9l-7 1.7v9.9a3.1 2.6 0 1 1-2-2.4z"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="song on" id="song" type="button" aria-pressed="true" aria-label="Music" title="Music: on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4.6 20 2v13.6a3.1 2.6 0 1 1-2-2.4V6.9l-7 1.7v9.9a3.1 2.6 0 1 1-2-2.4z"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 </div></header>
 
@@ -450,7 +450,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   </div>
 </main>
 
-<audio id="theme" src="media/infinity/menu_theme.mp3" loop preload="none"></audio>
+<audio id="theme" src="media/infinity/menu_theme.mp3" loop preload="auto"></audio>
 
 <footer class="bar" id="legal"><div>
   <div class="wrap">
@@ -516,7 +516,7 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   var a = document.getElementById('theme'), b = document.getElementById('song'), tv = document.querySelector('.tv iframe');
   var want = true, video = false, armed = true, level = .35, fade = 0;
   try { want = localStorage.getItem('music') !== 'off'; } catch (e) {}
-  function show() { var on = want && !a.paused; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = !want ? 'Music: off' : video ? 'Music: paused for the video' : on ? 'Music: on (Aizen\u2019s Hall)' : 'Music: click to play'; }
+  function show() { var on = want && !a.paused; b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.title = !want ? 'Music: off' : video ? 'Music: paused for the video' : on ? 'Music: on (Aizen\u2019s Hall)' : 'Music: on (starts with your first click or key)'; }
   function run() {
     if (want && !video && !document.hidden) {
       var p = a.play(); if (a.volume === 0 || a.paused) a.volume = 0;
@@ -527,7 +527,7 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   b.addEventListener('click', function () {
     want = !want || a.paused && !video; try { localStorage.setItem('music', want ? 'on' : 'off'); } catch (e) {} armed = false; run();
   });
-  ['pointerup', 'keydown'].forEach(function (n) { addEventListener(n, function (e) { if (armed && want && !b.contains(e.target)) run(); }); });
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, function (e) { if (armed && want && !b.contains(e.target)) run(); }); });
   document.addEventListener('visibilitychange', function () { if (!armed) run(); });
   function listen() { tv.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', 'https://www.youtube-nocookie.com'); }
   tv.addEventListener('load', function () { var n = 0, k = setInterval(function () { listen(); if (++n > 8) clearInterval(k); }, 500); });
