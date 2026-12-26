@@ -2,6 +2,12 @@
   <img src="docs/media/hero_banner.png" alt="BLEACH: Heat the Soul 7 PC Project" width="100%">
 </p>
 
+> [!IMPORTANT]
+> **New here? Install the v1.02 base build first.** Do not install the patch files (v1.02.5 or later) by themselves.
+> Download the full v1.02 base build, then update inside the game: **PC Settings -> Check for Updates**. Your saves, settings and replays are kept.
+>
+> ### [⬇ Download the v1.02 base build](https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02)
+
 <p align="center">
   <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><img alt="Download" src="https://img.shields.io/github/v/release/krprojecthts/Bleach-HTS7-Releases?include_prereleases&label=DOWNLOAD&style=for-the-badge&color=d8b866&labelColor=141c34"></a>
   <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/krprojecthts/Bleach-HTS7-Releases/total?label=DOWNLOADS&style=for-the-badge&color=d8b866&labelColor=141c34"></a>

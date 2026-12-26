@@ -3,288 +3,491 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLEACH: Heat the Soul 7 PC Project</title>
-<meta name="description" content="BLEACH: Heat the Soul 7 PC Project — a native Windows port of the PSP game, made by static recompilation, by @KRISCHENN &amp; @LAINTHEWIRED.">
-<meta property="og:title" content="BLEACH: Heat the Soul 7 PC Project">
+<title>BLEACH: Heat the Soul INFINITY</title>
+<meta name="description" content="BLEACH: Heat the Soul INFINITY — a native Windows port of the PSP game, made by static recompilation, by @KRISCHENN &amp; @LAINTHEWIRED.">
+<meta name="theme-color" content="#212942">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krprojecthts.github.io/Bleach-HTS7-Releases/">
+<meta property="og:title" content="BLEACH: Heat the Soul INFINITY">
 <meta property="og:description" content="A native Windows port of the PSP game: 60 FPS, rollback netcode, rebuilt online lobbies, Replay Theater with MP4 export, training suite. By @KRISCHENN &amp; @LAINTHEWIRED.">
-<meta property="og:image" content="media/hero_banner.png">
-<link rel="icon" href="media/ui/butterfly_0.png">
+<meta property="og:image" content="https://krprojecthts.github.io/Bleach-HTS7-Releases/media/infinity/banner_wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/infinity/mark.png">
+<script>document.documentElement.className = 'js';</script>
 <style>
+/* The game's menus (docs/ui-design-system.md) as a page: navy bars whose gold line steps once, washi windows with
+   black fretwork corners, section plaques in the main menu's colours, the cyan band as the cursor. */
+@font-face { font-family: "Menu Figures"; src: local("Cambria Bold"), local("Cambria-Bold"); font-weight: 700; unicode-range: U+30-39; }
 :root {
-  --navy: #141c34; --navy-deep: #080c18; --navy-top: #212942;
-  --gold: #d8b866; --gold-light: #f2cc6a; --bronze: #8c5e22;
-  --ivory: #f4eedc; --crimson: #c8163c; --ember: #8e1020; --muted: #aab0c4;
-  --page: 1180px;
+  --navy-top: #212942; --navy: #141c34; --navy-deep: #080c18; --night: #04081a;
+  --gold-light: #fff0c0; --gold: #d8b866; --bronze: #7a4e1a;
+  --ivory: #f6eedc; --muted: #b4bcd6; --lacquer: #0b0910;
+  --washi: #f3ebd8; --washi-low: #e2d3b2; --ink: #1e1a26; --ink-soft: #5b4f42; --shu: #b3202c;
+  --display: "Menu Figures", Georgia, "Times New Roman", serif;
+  --label: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  --page: 1240px; --tint: #17649f; --tint-light: #57c7ff;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; overflow-x: hidden; color: var(--ivory); background: var(--navy-deep);
-  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-}
-/* The save screens' Hell Butterflies (memst_bg), added over the dark as the game does. */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -2;
-  background: url("media/ui/butterflies_tile.png") 0 0 / 512px repeat, linear-gradient(#060810, #0e1224);
-  background-blend-mode: screen; opacity: .55;
-}
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(20,28,52,0) 0%, rgba(8,12,24,.85) 75%);
-}
-#particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-a { color: var(--gold-light); text-decoration: none; }
-a:hover { text-decoration: underline; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ivory); background: var(--night); font: 17px/1.55 var(--label); overflow-x: hidden; }
+/* The wallpaper: a pool of blue, one thin ring, the wave weave along the foot. */
+.wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 78% 30%, #17649f 0, #0a2f55 45%, var(--night) 100%); }
+.wall::before { content: ""; position: absolute; width: 900px; height: 900px; right: -180px; top: -120px; border-radius: 50%; border: 1px solid rgba(232,244,255,.32); outline: 1px solid rgba(232,244,255,.12); outline-offset: 12px; }
+.wall::after { content: ""; position: absolute; inset: 0; opacity: .07; background: url("media/infinity/waves.png") 0 0 / 62px 31px; -webkit-mask-image: linear-gradient(transparent 35%, #000); mask-image: linear-gradient(transparent 35%, #000); }
+a { color: #ffe08e; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, .compare:focus-within { outline: 3px solid #8fe6ff; outline-offset: 3px; }
 img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: var(--page); margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.2; }
+h2, h3 { text-wrap: balance; }
+p { margin: 0; }
+code { background: rgba(30,26,38,.09); border: 1px solid rgba(30,26,38,.22); padding: 0 6px; font: .92em Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
 
-/* The menus' gold rule: gold, a light line on top, bronze under. */
-.rule { height: 4px; background: linear-gradient(var(--gold-light) 0 1px, var(--gold) 1px 3px, var(--bronze) 3px); }
+/* The diamond that marks every heading of the menus. */
+.dia { flex: none; display: inline-block; width: .62em; height: .62em; transform: rotate(45deg); background: var(--tint-light); border: 2px solid var(--gold); box-shadow: 0 0 0 1px var(--lacquer); }
 
-header.top {
-  position: sticky; top: 0; z-index: 5; background: rgba(20,28,52,.92); backdrop-filter: blur(6px);
-  border-bottom: 3px solid var(--gold); box-shadow: 0 1px 0 var(--bronze);
+/* ---- header and foot: navy, the gold line stepping once */
+.bar { filter: drop-shadow(0 1px 0 var(--gold-light)) drop-shadow(0 2px 0 var(--gold)) drop-shadow(0 1px 0 var(--bronze)); }
+.bar > div { background: linear-gradient(var(--navy-top), var(--navy-deep)); }
+header.bar { position: sticky; top: 0; z-index: 10; }
+header.bar > div { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(42% + 12px) 100%, 42% calc(100% - 12px), 0 calc(100% - 12px)); }
+header .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 700 19px/1 var(--display); letter-spacing: 2px; color: var(--ivory); white-space: nowrap; padding-bottom: 10px; }
+.brand img { width: 52px; }
+.brand b { color: #f4d68e; }
+header nav { display: flex; gap: 4px; margin-left: auto; }
+header nav a { color: var(--ivory); text-decoration: none; padding: 8px 12px; font-size: 16px; }
+header nav a:hover { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
+
+/* ---- plates and windows */
+.plate { background: linear-gradient(var(--navy-top), var(--navy-deep)); border-top: 3px solid var(--gold); box-shadow: inset 0 1px 0 var(--gold-light), 0 0 0 1px var(--lacquer), 0 8px 22px rgba(0,0,0,.45); }
+.window {
+  --f: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' fill='none' stroke='%230b0910' stroke-width='2'%3E%3Cpath d='M1 33V1h32M7 27V7h20M7 13h6V7M13 19h6v-6M7 27h6v-6H7'/%3E%3C/svg%3E");
+  position: relative; color: var(--ink); background: linear-gradient(var(--washi), var(--washi-low)); border: 3px solid var(--lacquer);
+  box-shadow: 0 0 0 1px var(--gold), 0 14px 34px rgba(0,0,0,.5);
 }
-header.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 52px; flex-wrap: wrap; }
-header.top .brand { font: 700 17px/1 Georgia, "Times New Roman", serif; letter-spacing: 2px; color: var(--ivory); }
-header.top nav { display: flex; gap: 16px; flex-wrap: wrap; margin-left: auto; font-size: 14px; }
-header.top nav a { color: var(--ivory); opacity: .85; }
-header.top nav a:hover { color: var(--gold-light); opacity: 1; text-decoration: none; }
+.window::before, .window::after { content: ""; position: absolute; left: 7px; right: 7px; height: 34px; pointer-events: none;
+  background: var(--f) left top no-repeat; }
+.window::before { top: 7px; } .window::after { bottom: 7px; transform: scaleY(-1); }
+.fret::before, .fret::after { content: ""; position: absolute; right: 7px; width: 34px; height: 34px; pointer-events: none; background: var(--f); transform: scaleX(-1); }
+.fret::before { top: 7px; } .fret::after { bottom: 7px; transform: scale(-1); }
+.window a { color: #0a4e96; }
 
-.hero { margin: 22px auto 0; position: relative; }
-.hero img { width: 100%; border: 1px solid var(--bronze); box-shadow: 0 12px 40px rgba(0,0,0,.6); }
-h1.title { margin: 22px 0 4px; text-align: center; font: 700 clamp(24px, 4vw, 40px)/1.2 Georgia, "Times New Roman", serif; letter-spacing: 1px; color: var(--ivory); text-shadow: 0 2px 0 #000; }
-.subtitle { margin: 0; text-align: center; color: var(--gold-light); }
+/* ---- the notice: the status cards' crimson band */
+.notice { margin-top: 20px; display: flex; gap: 20px; align-items: center; padding: 14px 24px; background: linear-gradient(#8e1522, #4a0a13); border: solid var(--gold); border-width: 3px 0; box-shadow: inset 0 1px 0 var(--gold-light), 0 0 0 1px var(--lacquer), 0 8px 22px rgba(0,0,0,.45); }
+.notice .dia { font-size: 34px; margin: 0 6px; background: var(--shu); border-width: 3px; border-color: var(--gold-light); }
+.notice .btn { flex: none; margin-left: auto; }
+.notice h2 { font-size: 22px; color: var(--gold-light); margin-bottom: 2px; }
 
-/* Buttons and the update pill's look: navy capsules with a gold hairline. */
-.pill, .btn {
-  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 2px solid var(--gold);
-  background: linear-gradient(var(--navy-top), var(--navy-deep)); color: var(--ivory); padding: 10px 22px;
-  font-weight: 700; letter-spacing: .5px; text-decoration: none;
+.hero { margin-top: 16px; border: 1px solid var(--lacquer); box-shadow: 0 0 0 2px var(--gold), 0 12px 34px rgba(0,0,0,.55); }
+.hero img { width: 100%; }
+
+/* ---- who and what, beside the download */
+.identity { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); }
+.identity > div { padding: 18px 26px 20px; }
+.identity h1 { font-size: clamp(25px, 2.7vw, 34px); letter-spacing: .5px; }
+.identity .sum { margin-top: 6px; font-size: 18px; }
+.identity .by { margin-top: 8px; font: 700 20px var(--display); color: #f4d68e; }
+.identity .fan { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.identity .get { border-left: 1px solid rgba(216,184,102,.4); }
+.get h2 { font-size: 19px; overflow-wrap: anywhere; }
+.get .meta { color: #f4d68e; font-size: 15px; overflow-wrap: anywhere; }
+.get .needs { color: var(--muted); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 24px; color: #fff; text-decoration: none; font: 700 18px var(--display); border: 2px solid var(--gold); background: linear-gradient(var(--navy-top), var(--navy-deep)); }
+.btn.go { background: linear-gradient(#2c9be4, #0a4e96); border-color: #8fe6ff; }
+.btn:hover { filter: brightness(1.18); }
+
+/* ---- media */
+.media { margin-top: 40px; }
+.head { display: flex; align-items: center; gap: 14px; font-size: 30px; margin-bottom: 6px; }
+.head h2 { font-size: clamp(24px, 3vw, 32px); }
+.head::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+.lead { color: #d3daee; max-width: 76ch; margin-bottom: 14px; }
+
+/* The slider: two health bars that meet at the divider, as in the HUD comparison. */
+.compare { --x: 50%; position: relative; color: var(--ivory); border: 1px solid var(--lacquer); box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(0,0,0,.55); background: var(--navy-deep); }
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px; background: linear-gradient(var(--navy-top), var(--navy-deep)); border-bottom: 2px solid var(--gold); }
+.bars > div { min-width: 0; }
+.bars .who { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.bars .r .who { flex-direction: row-reverse; text-align: right; }
+.seat { flex: none; padding: 1px 8px; font-weight: 700; font-size: 14px; border: 1px solid #dfe6f5; background: #a5161f; }
+.r .seat { background: #1c46b8; }
+.hp { height: 14px; background: #05080f; border: 2px solid #dfe6f5; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.r .hp { clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%); }
+.hp i { display: block; height: 100%; width: var(--x); background: linear-gradient(#5ff0e2, #12a79c); }
+.r .hp i { width: calc(100% - var(--x)); margin-left: auto; }
+.stage { position: relative; aspect-ratio: 1920 / 1088; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.stage .psp { image-rendering: pixelated; }
+.stage .over { clip-path: inset(0 0 0 var(--x)); }
+.grip { position: absolute; top: 0; bottom: 0; left: var(--x); width: 6px; margin-left: -3px; pointer-events: none; background: linear-gradient(90deg, var(--bronze), var(--gold) 25%, var(--gold-light) 50%, var(--gold) 75%, var(--bronze)); box-shadow: 0 0 0 1px var(--lacquer), 0 0 14px rgba(0,0,0,.6); }
+.grip svg { position: absolute; left: 50%; top: 56%; width: clamp(56px, 7vw, 84px); transform: translate(-50%, -50%); filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); overflow: visible; }
+.compare input { position: absolute; width: 1px; height: 1px; opacity: 0; bottom: 0; left: 50%; margin: 0; pointer-events: none; }
+.cap { margin-top: 12px; color: var(--muted); font-size: 15px; max-width: 90ch; }
+
+.stream { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: stretch; margin-top: 14px; }
+.tv { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--lacquer); box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(0,0,0,.55); }
+.tv iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.news { padding: 18px 22px; display: flex; flex-direction: column; }
+.news h3 { font-size: 21px; color: #f4d68e; }
+.news ul { list-style: none; margin: 8px 0 14px; padding: 0; }
+.news li { padding: 7px 0; border-bottom: 1px solid rgba(216,184,102,.28); font-size: 16px; line-height: 1.4; }
+.news .btn { margin-top: auto; font-size: 16px; }
+.news .yt { margin-top: 10px; font-size: 15px; text-align: center; }
+
+/* ---- the main menu: plaques at the left, the open section's window at the right */
+.menu { margin-top: 48px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
+.rail { display: grid; gap: 10px; }
+.js .rail { position: sticky; top: 92px; }
+.t-features { --tint: #17649f; --tint-deep: #0a2f55; --tint-light: #57c7ff; }
+.t-compare { --tint: #6a3fb0; --tint-deep: #2f1862; --tint-light: #b592ff; }
+.t-install { --tint: #1a7a5c; --tint-deep: #0a3a2c; --tint-light: #46e0a4; }
+.t-community { --tint: #a02c78; --tint-deep: #54113f; --tint-light: #ff7cc6; }
+.t-creators { --tint: #3a50b4; --tint-deep: #182562; --tint-light: #8aa0ff; }
+.plaque {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 0 0 14px; text-align: left; text-decoration: none; cursor: pointer;
+  font: 700 19px/1 var(--display); letter-spacing: 1.5px; text-transform: uppercase; color: var(--ivory); text-shadow: 0 2px 0 rgba(0,0,0,.5);
+  border: 1px solid var(--gold); border-left: 9px solid var(--tint-light); box-shadow: 0 0 0 1px var(--lacquer), 3px 4px 0 rgba(0,0,0,.35);
+  background: url("media/infinity/waves.png") 60% 50% / 62px 31px, linear-gradient(90deg, var(--tint-deep), var(--tint));
+  background-blend-mode: soft-light, normal;
 }
-.btn:hover { border-color: var(--gold-light); box-shadow: 0 0 18px rgba(242,204,106,.35); text-decoration: none; }
-.btn.primary { background: linear-gradient(#8e1020, #4a0812); border-color: var(--gold-light); font-size: 18px; padding: 14px 30px; }
-.pill .v { color: var(--gold-light); }
+.plaque .n { margin-left: auto; align-self: stretch; display: grid; place-items: center; min-width: 52px; padding: 0 10px 0 18px; color: var(--ink); text-shadow: none; background: linear-gradient(var(--washi), var(--washi-low)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); }
+.plaque:hover { filter: brightness(1.15); }
+.plaque[aria-selected="true"] { outline: 2px solid var(--gold-light); outline-offset: 1px; filter: brightness(1.18); }
+.fig { display: none; }
+.js .fig.on { display: block; width: 100%; height: 330px; object-fit: contain; object-position: 50% 100%; margin-top: 6px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.panel + .panel { margin-top: 24px; }
+.js .panel { display: none; margin-top: 0; }
+.js .panel.on { display: block; }
+.bigbar { display: flex; align-items: center; gap: 14px; padding: 12px 24px; color: var(--ivory); border-bottom: 3px solid var(--gold); background: linear-gradient(90deg, var(--tint-deep), var(--tint)); font-size: 25px; margin: 0; }
+.bigbar h2 { font-size: 25px; letter-spacing: 3px; text-transform: uppercase; }
+.panel .window { padding: 30px 46px 34px; border-top: 0; }
 
-.download {
-  margin: 26px auto 0; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
-  padding: 22px 26px; position: relative; overflow: hidden;
+.rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.rows > div { padding: 15px 0; border-bottom: 1px solid rgba(91,79,66,.32); }
+.rows h3 { font-size: 19px; display: flex; align-items: center; gap: 11px; margin-bottom: 3px; }
+.rows p { color: #3a322f; font-size: 16px; }
+.window .dia { background: var(--tint); }
+
+.old { position: relative; }
+.gallery { display: grid; gap: 14px; margin-top: 14px; }
+.gallery img, .panel .compare { width: 100%; }
+.gallery img { border: 1px solid var(--lacquer); }
+.window .lead, .window .cap { color: #3a322f; }
+.sub { display: flex; align-items: center; gap: 12px; font: 700 17px var(--label); letter-spacing: 2.4px; text-transform: uppercase; color: var(--tint); margin: 26px 0 10px; }
+.sub::after { content: ""; flex: 1; height: 1px; background: rgba(91,79,66,.4); }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 14px 0 14px 60px; border-bottom: 1px solid rgba(91,79,66,.32); }
+.steps li::before { content: counter(s); position: absolute; left: 4px; top: 16px; width: 38px; height: 38px; display: grid; place-items: center; font: 700 20px var(--display); color: #fff; background: var(--tint); border: 2px solid var(--gold); box-shadow: 0 0 0 1px var(--lacquer); }
+.steps b { font: 700 19px var(--display); }
+.note { margin-top: 18px; padding: 12px 18px; color: var(--ivory); background: linear-gradient(var(--navy-top), var(--navy-deep)); border-top: 2px solid var(--gold); }
+.note a { color: #ffe08e; } .note code { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+
+.channel { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 15px 14px; color: var(--ink) !important; text-decoration: none; border-bottom: 1px solid rgba(91,79,66,.32); }
+.channel svg { width: 42px; height: 42px; }
+.channel .name { display: block; font: 700 21px var(--display); }
+.channel .what { color: #3a322f; font-size: 16px; }
+.channel .go { min-width: 0; font-weight: 700; color: #0a4e96; }
+.channel:hover, .channel:focus-visible { background: linear-gradient(90deg, #2c9be4, #0a4e96); }
+.channel:hover *, .channel:focus-visible * { color: #fff; }
+
+.maker { position: relative; overflow: hidden; min-height: 190px; padding: 22px 250px 22px 26px; color: var(--ivory); }
+.maker + .maker { margin-top: 18px; }
+.maker h3 { font-size: 28px; }
+.maker .role { color: #f4d68e; font: 700 17px var(--display); margin: 2px 0 8px; }
+.maker img { position: absolute; right: 0; top: 0; width: 250px; height: 100%; object-fit: cover; object-position: 50% 8%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+
+footer.bar { margin-top: 64px; filter: drop-shadow(0 -1px 0 var(--gold-light)) drop-shadow(0 -2px 0 var(--gold)) drop-shadow(0 -1px 0 var(--bronze)); }
+footer.bar > div { clip-path: polygon(0 0, 62% 0, calc(62% + 12px) 12px, 100% 12px, 100% 100%, 0 100%); padding: 24px 0 26px; }
+footer .wrap { display: grid; gap: 8px; }
+footer .credit { font: 700 17px var(--display); }
+footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
+
+@media (max-width: 960px) {
+  header .wrap { flex-wrap: wrap; gap: 0 16px; padding-top: 8px; padding-bottom: 18px; }
+  .brand { padding-bottom: 4px; }
+  header nav { margin-left: -10px; flex-wrap: wrap; }
+  header nav a { padding: 6px 10px; }
+  header.bar { position: static; }
+  html { scroll-padding-top: 12px; }
+  .identity, .stream, .menu { grid-template-columns: minmax(0, 1fr); }
+  .identity .get { border-left: 0; border-top: 1px solid rgba(216,184,102,.4); }
+  .js .rail { position: static; }
+  .js .rail [role=tablist] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js .fig.on { display: none; }
 }
-.download .info h2 { margin: 0 0 4px; font: 700 26px Georgia, serif; letter-spacing: 1px; }
-.download .info { min-width: 0; }
-.download .info p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
-.download .info .meta { color: var(--gold); font-weight: 600; }
-.download .actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
-@media (max-width: 720px) { .download { grid-template-columns: 1fr; } .download .actions { align-items: stretch; } }
-
-/* A framed panel: navy plate, gold frame, lace in the corners (the main menu's flowers). */
-.panel {
-  background: linear-gradient(rgba(33,41,66,.94), rgba(8,12,24,.94)); border: 2px solid var(--gold);
-  outline: 1px solid var(--bronze); outline-offset: 3px; border-radius: 4px; position: relative; overflow: hidden; min-width: 0;
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px; }
+  .brand { font-size: 15px; letter-spacing: 1px; } .brand img { width: 42px; }
+  header nav a { font-size: 15px; padding: 9px 9px; }
+  .notice { flex-wrap: wrap; } .notice > div { flex: 1; min-width: 0; }
+  .notice .btn { flex: 1 1 100%; }
+  .notice { align-items: flex-start; gap: 12px; padding: 14px 16px; } .notice .dia { font-size: 22px; margin: 6px 2px 0; }
+  .notice h2 { font-size: 20px; }
+  .identity > div { padding: 16px 18px 18px; }
+  .btn { flex: 1 1 100%; }
+  .bars { padding: 9px 8px; gap: 6px; } .bars .who { font-size: 14px; gap: 7px; line-height: 1.2; } .seat { font-size: 12px; padding: 1px 6px; }
+  .hp { height: 12px; }
+  .plaque { font-size: 14px; letter-spacing: .4px; gap: 8px; padding-left: 8px; border-left-width: 6px; } .plaque .n { min-width: 34px; padding: 0 5px 0 13px; }
+  .panel .window { padding: 40px 18px 44px; }
+  .bigbar { padding: 11px 16px; font-size: 21px; } .bigbar h2 { font-size: 21px; letter-spacing: 1.5px; }
+  .rows { grid-template-columns: minmax(0, 1fr); }
+  .steps li { padding-left: 52px; } .steps li::before { left: 0; }
+  .channel { grid-template-columns: 40px minmax(0, 1fr); padding: 14px 4px; gap: 4px 14px; } .channel svg { width: 36px; height: 36px; } .channel .go { grid-column: 2; }
+  .maker { padding: 20px 118px 20px 18px; } .maker h3 { font-size: 21px; overflow-wrap: anywhere; } .maker img { width: 130px; }
 }
-.panel::before, .panel::after {
-  content: ""; position: absolute; width: 170px; height: 170px; pointer-events: none; opacity: .22;
-  background: url("media/ui/lace.png") center / contain no-repeat;
+@media (max-width: 370px) {
+  .js .rail [role=tablist] { grid-template-columns: minmax(0, 1fr); }
+  .channel .go { overflow-wrap: anywhere; }
 }
-.panel::before { top: -40px; left: -50px; }
-.panel::after { bottom: -50px; right: -40px; transform: scaleX(-1) rotate(180deg); }
-.panel > * { position: relative; }
-
-section { margin: 46px auto 0; }
-section > .banner { width: 100%; border: 1px solid var(--bronze); }
-h3 { font: 700 20px Georgia, serif; margin: 0 0 6px; color: var(--ivory); }
-.lead { color: var(--muted); margin: 14px 0 0; }
-
-.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
-.feature { padding: 18px 20px 16px; }
-.feature .icon {
-  width: 34px; height: 34px; transform: rotate(45deg); margin: 4px 0 14px 6px; border: 3px solid var(--gold-light);
-  background: radial-gradient(circle, #f4eedc 0 12%, var(--crimson) 13% 55%, var(--ember) 56%); box-shadow: 0 0 0 2px #100a08;
-}
-.feature p { margin: 0; color: #d9d6cc; font-size: 15px; }
-
-/* The before/after slider: the same frame, PSP under, PC over, clipped at the handle. */
-.compare { position: relative; margin-top: 18px; user-select: none; touch-action: pan-y; aspect-ratio: 1600 / 907; overflow: hidden; border: 2px solid var(--gold); }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
-.compare img.psp { image-rendering: pixelated; }
-.compare .over { clip-path: inset(0 0 0 var(--x, 50%)); }
-.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; margin-left: -1px; background: var(--gold-light); box-shadow: 0 0 10px rgba(0,0,0,.8); }
-.compare .handle::after {
-  content: "◆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--crimson);
-  font-size: 22px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
-  background: var(--navy); border: 2px solid var(--gold-light);
-}
-.compare .tag { position: absolute; top: 10px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(8,12,24,.85); font-size: 13px; font-weight: 700; }
-.compare .tag.l { left: 10px; } .compare .tag.r { right: 10px; color: var(--gold-light); }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-.gallery { display: grid; gap: 14px; margin-top: 16px; }
-.gallery img { border: 1px solid var(--bronze); width: 100%; }
-
-.install { padding: 22px 26px; margin-top: 18px; }
-.install ol { margin: 0; padding-left: 22px; }
-.install li { margin: 0 0 10px; }
-code { background: rgba(8,12,24,.8); border: 1px solid rgba(216,184,102,.35); border-radius: 4px; padding: 1px 6px; font-size: 14px; color: var(--gold-light); }
-.note { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--crimson); background: rgba(200,22,60,.08); color: #e8dccb; }
-
-.channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
-.channel { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ivory); transition: transform .15s; }
-.channel:hover { transform: translateY(-3px); text-decoration: none; box-shadow: 0 0 22px rgba(242,204,106,.25); }
-.channel .name { font: 700 22px Georgia, serif; }
-.channel .what { color: var(--muted); font-size: 15px; }
-.channel .go { margin-top: auto; color: var(--gold-light); font-weight: 700; }
-.channel .logo { width: 40px; height: 40px; }
-
-.creators { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
-.creators img { border: 1px solid var(--bronze); width: 100%; }
-
-footer { margin-top: 60px; background: var(--navy); }
-footer .wrap { padding: 16px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 14px; }
-footer .credit { color: #f8f8f8; font-weight: 600; text-shadow: 0 0 2px #101014, 1px 1px 0 #101014; }
-footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
-@media (prefers-reduced-motion: reduce) { #particles { display: none; } html { scroll-behavior: auto; } }
-
-/* The base-build notice: a framed panel like the rest, the feature cards' diamond, a slow gold glow. */
-.notice {
-  margin: 22px auto 0; padding: 18px 26px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
-  border-color: var(--gold-light); box-shadow: inset 0 0 0 1px var(--crimson), 0 0 18px rgba(200,22,60,.25);
-  animation: notice-glow 3.2s ease-in-out infinite;
-}
-.notice .icon {
-  width: 34px; height: 34px; transform: rotate(45deg); margin: 0 8px; border: 3px solid var(--gold-light);
-  background: radial-gradient(circle, #f4eedc 0 12%, var(--crimson) 13% 55%, var(--ember) 56%); box-shadow: 0 0 0 2px #100a08;
-}
-.notice h2 { margin: 0 0 6px; font: 700 22px/1.25 Georgia, serif; letter-spacing: 1px; color: var(--gold-light); }
-.notice p { margin: 0; color: #e8dccb; }
-.notice strong { color: var(--ivory); }
-@keyframes notice-glow { 50% { box-shadow: inset 0 0 0 1px var(--crimson), 0 0 28px rgba(242,204,106,.35); } }
-@media (max-width: 720px) { .notice { grid-template-columns: 1fr; gap: 12px; padding: 16px 18px; } .notice .icon { margin: 4px 6px; } }
-@media (prefers-reduced-motion: reduce) { .notice { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<canvas id="particles" aria-hidden="true"></canvas>
+<div class="wall" aria-hidden="true"></div>
 
-<header class="top">
+<header class="bar"><div>
   <div class="wrap">
-    <span class="brand">BLEACH: Heat the Soul 7 PC Project</span>
-    <nav>
+    <a class="brand" href="#top"><img src="media/infinity/mark.png" alt="" width="256" height="150"><span>HEAT THE SOUL <b>INFINITY</b></span></a>
+    <nav aria-label="Sections">
       <a href="#download">Download</a><a href="#features">Features</a><a href="#compare">PSP vs PC</a>
       <a href="#install">Install</a><a href="#community">Community</a><a href="#creators">Creators</a>
     </nav>
   </div>
-</header>
+</div></header>
 
-<main class="wrap">
-  <div class="panel notice" role="note" aria-label="Install the v1.02 base build first">
-    <div class="icon" aria-hidden="true"></div>
+<main class="wrap" id="top">
+  <div class="notice" role="note" aria-label="Install the v1.02 base build first">
+    <span class="dia" aria-hidden="true"></span>
     <div>
       <h2>New here? Install the v1.02 base build first</h2>
       <p><strong>Do not install the patch files (v1.02.5 or later) by themselves.</strong> Download the full
         <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02"><strong>v1.02 base build</strong></a> first,
         then update inside the game: <strong>PC Settings -&gt; Check for Updates</strong>. Your saves, settings and replays are kept.</p>
     </div>
+    <a class="btn go" data-base href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">Download v1.02</a>
   </div>
 
-  <div class="hero"><img src="media/hero_banner.png" alt="BLEACH: Heat the Soul 7 PC Project" width="1600" height="600"></div>
-  <h1 class="title">BLEACH: Heat the Soul 7 PC Project</h1>
-  <p class="subtitle">A native Windows port of the PSP game, made by static recompilation — by @KRISCHENN &amp; @LAINTHEWIRED.</p>
+  <picture class="hero" style="display:block">
+    <source media="(max-width: 640px)" srcset="media/infinity/banner_phone.jpg" width="1100" height="758">
+    <img src="media/infinity/banner_wide.jpg" alt="BLEACH: Heat the Soul INFINITY" width="1920" height="600">
+  </picture>
 
-  <div id="download" class="panel download">
-    <div class="info">
-      <h2 id="rel-title">The latest build</h2>
+  <div class="plate identity">
+    <div>
+      <h1>BLEACH: Heat the Soul INFINITY</h1>
+      <p class="sum">A native Windows port of the PSP game, made by static recompilation.</p>
+      <p class="by">by @KRISCHENN &amp; @LAINTHEWIRED</p>
+      <p class="fan">Unofficial fan project, formerly the BLEACH: Heat the Soul 7 PC Project. Not affiliated with or endorsed by the rights holders. <a href="#legal">Legal</a></p>
+    </div>
+    <div class="get" id="download">
+      <h2 id="rel-title">The v1.02 base build</h2>
       <p id="rel-meta" class="meta">Checking GitHub Releases…</p>
-      <p>Native Windows 10/11 x64 · Vulkan · bring your own UCJS-10110 disc image and decrypted EBOOT.BIN (neither is included). The package includes the game's Hell Verse additional data (.EDAT) for Shuren.</p>
-    </div>
-    <div class="actions">
-      <a id="rel-download" class="btn primary" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">⬇ Download</a>
-      <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases">All releases</a>
+      <p class="needs">Native Windows 10/11 x64 · Vulkan · bring your own UCJS-10110 disc image and decrypted EBOOT.BIN (neither is included). The package includes the game's Hell Verse additional data (.EDAT) for Shuren.</p>
+      <div class="actions">
+        <a id="rel-download" class="btn go" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">Download v1.02 base build</a>
+        <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases">All releases</a>
+      </div>
     </div>
   </div>
 
-  <section id="features">
-    <img class="banner" src="media/section_features.png" alt="Features" width="1600" height="150">
-    <div class="features">
-      <div class="panel feature"><div class="icon"></div><h3>60 FPS presentation</h3><p>60 pictures a second through Vulkan, with an in-between picture drawn between every two game frames. The game itself runs at 30, as on the PSP, so timing and combos are unchanged.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Lighting &amp; shaders</h3><p>Up to 6× internal resolution, texture upscaling, MSAA and anisotropic filtering. A post-processing pass adds bloom, contrast, warmth, sharpening and ambient occlusion, and stages get lighting set per stage.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Rollback netcode &amp; lobbies</h3><p>Quick Match, Ranked (FT2) with Soul Points and Soul Rate, public and private rooms, Live Matches spectating, Fighter Cards and Direct Connect.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Replay Theater</h3><p>Save any battle from its results screen with SELECT, play it back from the REPLAYS card, and export it straight to an MP4 video.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Training suite</h3><p>Frame data, input display, dummy recording and playback, Ghost Sparring, playback speed down to 10%, and instant position reset.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Battle Royale, restored</h3><p>Four-player Battle Royale on every versus stage, with each fighter's alternate colours.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>Automatic updates</h3><p>Checks GitHub Releases at start and sends nothing about you. A newer release shows a quiet pill on the main menu. The download is verified (size and SHA-256) before it installs, and saves and settings are never touched.</p></div>
-      <div class="panel feature"><div class="icon"></div><h3>PC controls &amp; mods</h3><p>XInput and keyboard with remapping and button icons, a BGM Jukebox with custom soundtrack packs, and built-in texture dumping with HD replacement.</p></div>
+  <section class="media" aria-labelledby="h-slider">
+    <div class="head"><span class="dia" aria-hidden="true"></span><h2 id="h-slider">From the PSP to v1.03</h2></div>
+    <p class="lead">One frame of one real match. Drag the divider: Aizen's Reiatsu turns purple, Ichigo's turns gold, and the battle display is redrawn.</p>
+    <div class="compare" data-compare>
+      <div class="bars" aria-hidden="true">
+        <div class="l"><div class="who"><span class="seat">1P</span>Original, 480×272</div><div class="hp"><i></i></div></div>
+        <div class="r"><div class="who"><span class="seat">2P</span>INFINITY v1.03</div><div class="hp"><i></i></div></div>
+      </div>
+      <div class="stage">
+        <img class="psp" src="media/infinity/slider_psp_480x272.png" alt="Original picture at 480×272: Japanese names, thin gauges, and one pale blue Reiatsu for both fighters" width="480" height="272">
+        <img class="over" src="media/infinity/slider_v103.jpg" alt="The same frame in v1.03: English names, portraits, the new gauges, purple Reiatsu for Aizen and gold for Ichigo" width="1920" height="1088">
+        <div class="grip"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-49 49 0 0 49-49 0z" fill="#0b0910"/><path d="M0-46 46 0 0 46-46 0z" fill="#d8b866"/><path d="M0-42 42 0 0 42-42 0z" fill="#101a36"/><path d="M0-35 35 0 0 35-35 0z" fill="none" stroke="#d8b866" stroke-width="1.4"/><g fill="#101a36" stroke="#fff0c0" stroke-width="2"><path d="M-4-43h8v8h-8zM-4 35h8v8h-8zM35-4h8v8h-8zM-43-4h8v8h-8z"/></g><path d="M-26 0-6-15v30z" fill="#d6303a" stroke="#fff0c0" stroke-width="2"/><path d="M26 0 6-15v30z" fill="#3470e8" stroke="#fff0c0" stroke-width="2"/></svg></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between the original picture and v1.03">
+    </div>
+    <p class="cap">Both sides are the same recorded match played back by the port: left at the PSP's own resolution with the original display and effects, right with the v1.03 display, Reiatsu colors and lighting. The original battle camera is used on both so that the two line up.</p>
+  </section>
+
+  <section class="media" aria-labelledby="h-stream">
+    <div class="head"><span class="dia" aria-hidden="true"></span><h2 id="h-stream">A look at the v1.03 update</h2></div>
+    <div class="stream">
+      <div class="tv"><iframe src="https://www.youtube-nocookie.com/embed/1z1Xd41yvYg?rel=0" title="BLEACH: Heat The Soul INFINITY ∞ A look at the NEW v1.03 Update!" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <aside class="plate news">
+        <h3>New in v1.03</h3>
+        <ul>
+          <li>Every menu redesigned, with a living 3D character select</li>
+          <li>A new battle display and Reiatsu in each fighter's own color</li>
+          <li>23 new costumes and 21 returning stages</li>
+          <li>Active Tag, and Soul Burst in tag battles</li>
+          <li>Friends, duels, Factions and voice chat</li>
+        </ul>
+        <a class="btn" href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.03">v1.03 release notes</a>
+        <p class="yt"><a href="https://www.youtube.com/watch?v=1z1Xd41yvYg" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      </aside>
     </div>
   </section>
 
-  <section id="compare">
-    <img class="banner" src="media/section_comparison.png" alt="PSP vs PC" width="1600" height="150">
-    <p class="lead">The same frame of the same scripted battle, rendered by the port as the PSP draws it (480×272, software) and as the PC recompilation draws it (4× internal resolution, Vulkan). Drag the handle.</p>
-    <div class="compare" id="slider" style="--x:50%">
-      <img class="psp" src="media/slider_psp.png" alt="PSP: 480×272 native" width="1600" height="907">
-      <img class="over" src="media/slider_pc.png" alt="PC recompilation: 4× internal resolution" width="1600" height="907">
-      <div class="handle"></div>
-      <span class="tag l">PSP · 480×272</span><span class="tag r">PC Project</span>
-      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Move the comparison handle">
+  <div class="menu" id="menu">
+    <div class="rail">
+      <div class="rail" role="tablist" aria-label="Main menu" aria-orientation="vertical" style="position:static">
+        <a class="plaque t-features" role="tab" id="tab-features" href="#features" aria-controls="features"><span class="dia"></span>Features<span class="n">8</span></a>
+        <a class="plaque t-compare" role="tab" id="tab-compare" href="#compare" aria-controls="compare"><span class="dia"></span>PSP vs PC<span class="n">4</span></a>
+        <a class="plaque t-install" role="tab" id="tab-install" href="#install" aria-controls="install"><span class="dia"></span>Install<span class="n">3</span></a>
+        <a class="plaque t-community" role="tab" id="tab-community" href="#community" aria-controls="community"><span class="dia"></span>Community<span class="n">3</span></a>
+        <a class="plaque t-creators" role="tab" id="tab-creators" href="#creators" aria-controls="creators"><span class="dia"></span>Creators<span class="n">2</span></a>
+      </div>
+      <img class="fig" data-for="features" src="media/infinity/fig_shikai.webp" alt="" width="640" height="770" loading="lazy">
+      <img class="fig" data-for="compare" src="media/infinity/fig_starrk.webp" alt="" width="640" height="779" loading="lazy">
+      <img class="fig" data-for="install" src="media/infinity/fig_ukitake.webp" alt="" width="640" height="721" loading="lazy">
+      <img class="fig" data-for="community" src="media/infinity/fig_soifon.webp" alt="" width="640" height="652" loading="lazy">
+      <img class="fig" data-for="creators" src="media/infinity/fig_byakuya.webp" alt="" width="640" height="651" loading="lazy">
     </div>
-    <div class="gallery">
-      <img src="media/comparison_zoom.png" alt="PSP vs PC: zoomed patch" loading="lazy">
-      <img src="media/comparison_presentation.png" alt="PSP vs PC as presented, with the graphics pass" loading="lazy">
-      <img src="media/comparison_menu.png" alt="PSP vs PC: main menu" loading="lazy">
-    </div>
-  </section>
 
-  <section id="install">
-    <img class="banner" src="media/section_install.png" alt="Install" width="1600" height="150">
-    <div class="panel install">
-      <ol>
-        <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">latest release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
-        <li><b>Add your game files.</b> Put your decrypted <code>EBOOT.BIN</code> of UCJS-10110 in the <code>game\</code> folder (<code>game\README.txt</code> explains how to dump it with PPSSPP). Keep your disc image (<code>.iso</code>) anywhere.</li>
-        <li><b>Play.</b> Double-click <code>BleachNative.exe</code>. The DISC SETUP screen asks for your <code>.iso</code> and checks both files; press START to launch.</li>
-      </ol>
-      <p class="note">Needs 64-bit Windows 10 or 11 and a Vulkan graphics driver. <code>QUICKSTART.txt</code> in the release covers controls, settings, online play, replays and troubleshooting. Updates install from inside the game: <i>PC Settings ▸ Check for Updates</i>.</p>
-    </div>
-  </section>
+    <div>
+      <section class="panel t-features" id="features" role="tabpanel" aria-labelledby="tab-features">
+        <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>Features</h2></div>
+        <div class="window"><span class="fret" aria-hidden="true"></span>
+          <div class="rows">
+            <div><h3><span class="dia"></span>60 FPS presentation</h3><p>60 pictures a second through Vulkan. The v1.02 base build draws an in-between picture between every two game frames. From the later updates on, the game itself runs at 60, with its timers matched to the PSP original so that timing and combos stay the same.</p></div>
+            <div><h3><span class="dia"></span>Lighting &amp; shaders</h3><p>Up to 6× internal resolution, texture upscaling, MSAA and anisotropic filtering. A post-processing pass adds bloom, contrast, warmth, sharpening and ambient occlusion, and stages get lighting set per stage.</p></div>
+            <div><h3><span class="dia"></span>Rollback netcode &amp; lobbies</h3><p>Quick Match, Ranked (FT2) with Soul Points and Soul Rate, public and private rooms, Live Matches spectating, Fighter Cards and Direct Connect.</p></div>
+            <div><h3><span class="dia"></span>Replay Theater</h3><p>Save any battle from its results screen with SELECT, play it back from the REPLAYS card, and export it straight to an MP4 video.</p></div>
+            <div><h3><span class="dia"></span>Training suite</h3><p>Frame data, input display, dummy recording and playback, Ghost Sparring, playback speed down to 10%, and instant position reset.</p></div>
+            <div><h3><span class="dia"></span>Battle Royale, restored</h3><p>Four-player Battle Royale on every versus stage, with each fighter's alternate colours.</p></div>
+            <div><h3><span class="dia"></span>Automatic updates</h3><p>Checks GitHub Releases at start and sends nothing about you. A newer release shows a quiet pill on the main menu. The download is verified (size and SHA-256) before it installs, and saves and settings are never touched.</p></div>
+            <div><h3><span class="dia"></span>PC controls &amp; mods</h3><p>XInput and keyboard with remapping and button icons, a BGM Jukebox with custom soundtrack packs, and built-in texture dumping with HD replacement.</p></div>
+          </div>
+        </div>
+      </section>
 
-  <section id="community">
-    <img class="banner" src="media/section_community.png" alt="Community" width="1600" height="150">
-    <div class="channels">
-      <a class="panel channel" href="https://youtube.com/@bleachheatthesoul7pc?si=MUqVwYzm2hlHhivd" target="_blank" rel="noopener">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
-        <span class="name">YouTube</span><span class="what">Gameplay and match footage.</span><span class="go">@bleachheatthesoul7pc ›</span></a>
-      <a class="panel channel" href="https://discord.gg/qJt89H2NCR" target="_blank" rel="noopener">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4A20.3 20.3 0 0 0 .1 18a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3 20.2 20.2 0 0 0-3.6-13.6zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
-        <span class="name">Discord</span><span class="what">Find players to play with, share knowledge and report bugs.</span><span class="go">Join the server ›</span></a>
-      <a class="panel channel" href="https://x.com/recompsociety?s=11" target="_blank" rel="noopener">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4eedc" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg>
-        <span class="name">X</span><span class="what">Teasers of upcoming updates, and other PC recompilation projects and fans.</span><span class="go">@recompsociety ›</span></a>
-    </div>
-  </section>
+      <section class="panel t-compare" id="compare" role="tabpanel" aria-labelledby="tab-compare">
+        <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>PSP vs PC</h2></div>
+        <div class="window"><span class="fret" aria-hidden="true"></span>
+          <p class="lead">The earlier comparison set, from the v1.02 base build. The same frame of the same scripted battle, rendered by the port as the PSP draws it (480×272, software) and as the PC recompilation draws it (4× internal resolution, Vulkan). Drag the divider.</p>
+          <div class="compare" data-compare>
+            <div class="bars" aria-hidden="true">
+              <div class="l"><div class="who"><span class="seat">1P</span>PSP, 480×272</div><div class="hp"><i></i></div></div>
+              <div class="r"><div class="who"><span class="seat">2P</span>PC, v1.02</div><div class="hp"><i></i></div></div>
+            </div>
+            <div class="stage" style="aspect-ratio:1600/907">
+              <img class="psp" src="media/slider_psp.png" alt="PSP: 480×272 native" width="1600" height="907" loading="lazy">
+              <img class="over" src="media/slider_pc.png" alt="PC recompilation: 4× internal resolution" width="1600" height="907" loading="lazy">
+              <div class="grip"></div>
+            </div>
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between PSP and PC">
+          </div>
+          <div class="sub">More pictures</div>
+          <div class="gallery">
+            <img src="media/comparison_zoom.png" alt="PSP vs PC: zoomed patch" loading="lazy">
+            <img src="media/comparison_presentation.png" alt="PSP vs PC as presented, with the graphics pass" loading="lazy">
+            <img src="media/comparison_menu.png" alt="PSP vs PC: main menu" loading="lazy">
+          </div>
+        </div>
+      </section>
 
-  <section id="creators">
-    <img class="banner" src="media/section_creators.png" alt="Creators" width="1600" height="150">
-    <div class="creators">
-      <img src="media/card_krischenn.png" alt="@KRISCHENN — Project Lead: static recompilation and PC port engineering; 60 FPS, lighting, netcode, online lobbies, Replay Theater and training suite, UI and release engineering" loading="lazy">
-      <img src="media/card_lainthewired.png" alt="@LAINTHEWIRED — Co-Creator, port contributor" loading="lazy">
+      <section class="panel t-install" id="install" role="tabpanel" aria-labelledby="tab-install">
+        <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>Install</h2></div>
+        <div class="window"><span class="fret" aria-hidden="true"></span>
+          <ol class="steps">
+            <li><b>Download</b> the <code>.zip</code> from the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/releases/tag/v1.02">v1.02 base release</a> (no account needed) and extract it to its own folder. Do not run it from inside the zip.</li>
+            <li><b>Add your game files.</b> Put your decrypted <code>EBOOT.BIN</code> of UCJS-10110 in the <code>game\</code> folder (<code>game\README.txt</code> explains how to dump it with PPSSPP). Keep your disc image (<code>.iso</code>) anywhere.</li>
+            <li><b>Play.</b> Double-click <code>BleachNative.exe</code>. The DISC SETUP screen asks for your <code>.iso</code> and checks both files; press START to launch.</li>
+          </ol>
+          <p class="note">Needs 64-bit Windows 10 or 11 and a Vulkan graphics driver. <code>QUICKSTART.txt</code> in the release covers controls, settings, online play, replays and troubleshooting. Updates install from inside the game: <i>PC Settings ▸ Check for Updates</i>.</p>
+        </div>
+      </section>
+
+      <section class="panel t-community" id="community" role="tabpanel" aria-labelledby="tab-community">
+        <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>Community</h2></div>
+        <div class="window"><span class="fret" aria-hidden="true"></span>
+          <a class="channel" href="https://www.youtube.com/@BLEACHHeatTheSoulInfinity" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+            <span><span class="name">YouTube</span><span class="what">Gameplay and match footage.</span></span><span class="go">@BLEACHHeatTheSoulInfinity ›</span></a>
+          <a class="channel" href="https://discord.gg/qJt89H2NCR" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4A20.3 20.3 0 0 0 .1 18a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3 20.2 20.2 0 0 0-3.6-13.6zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+            <span><span class="name">Discord</span><span class="what">Find players to play with, share knowledge and report bugs.</span></span><span class="go">Join the server ›</span></a>
+          <a class="channel" href="https://x.com/recompsociety?s=11" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0b0910" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg>
+            <span><span class="name">X</span><span class="what">Teasers of upcoming updates, and other PC recompilation projects and fans.</span></span><span class="go">@recompsociety ›</span></a>
+        </div>
+      </section>
+
+      <section class="panel t-creators" id="creators" role="tabpanel" aria-labelledby="tab-creators">
+        <div class="bigbar"><span class="dia" aria-hidden="true"></span><h2>Creators</h2></div>
+        <div class="window"><span class="fret" aria-hidden="true"></span>
+          <div class="plate maker"><h3>@KRISCHENN</h3><p class="role">Project Lead</p>
+            <p>Static recompilation and PC port engineering; 60 FPS, lighting, rollback netcode and online lobbies; Replay Theater and the training suite; UI and release engineering.</p>
+            <img src="media/infinity/fig_ulq.webp" alt="" width="640" height="640" loading="lazy"></div>
+          <div class="plate maker"><h3>@LAINTHEWIRED</h3><p class="role">Co-Creator</p>
+            <p>Port contributor. Co-creator of the PC port.</p>
+            <img src="media/infinity/fig_harribel.webp" alt="" width="640" height="688" loading="lazy"></div>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
-<footer>
-  <div class="rule"></div>
+<footer class="bar" id="legal"><div>
   <div class="wrap">
-    <span class="credit">BLEACH: Heat the Soul 7 PC Project · @KRISCHENN &amp; @LAINTHEWIRED</span>
+    <span class="credit">BLEACH: Heat the Soul INFINITY · @KRISCHENN &amp; @LAINTHEWIRED</span>
     <span class="legal">© 2026 @KRISCHENN &amp; @LAINTHEWIRED. All Rights Reserved. See the <a href="https://github.com/krprojecthts/Bleach-HTS7-Releases/blob/main/LICENSE">LICENSE</a>.
       BLEACH © Tite Kubo / Shueisha. BLEACH: Heat the Soul 7 © Sony Interactive Entertainment / Eighting. This is an unofficial fan project, not affiliated with or endorsed by them. No disc image or EBOOT is distributed; the release package's Hell Verse additional data (.EDAT) remains its owners' property.</span>
   </div>
-</footer>
+</div></footer>
 
 <script>
-// The comparison slider.
-(function () {
-  var s = document.getElementById('slider'), r = s.querySelector('input');
-  r.addEventListener('input', function () { s.style.setProperty('--x', r.value + '%'); });
-})();
+// The comparison sliders: drag anywhere on the picture (mouse, pen or touch), or use the arrow keys.
+document.querySelectorAll('[data-compare]').forEach(function (box) {
+  var stage = box.querySelector('.stage'), range = box.querySelector('input'), held = false;
+  function set(v) { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--x', v + '%'); range.value = v; }
+  function at(e) { var r = stage.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button) return;
+    held = true; stage.setPointerCapture(e.pointerId); at(e);
+  });
+  stage.addEventListener('pointermove', function (e) { if (held) at(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { stage.addEventListener(n, function () { held = false; }); });
+  range.addEventListener('input', function () { set(+range.value); });
+  set(50);
+});
 
-// The latest release from the public repository's GitHub Releases API (the same one the game's updater asks).
+// The main menu: one section open at a time. Links to #features, #install and so on open theirs. Without scripts all are shown.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]')), names = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
+  function open(name) {
+    tabs.forEach(function (t, i) {
+      var on = names[i] === name;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(names[i]).classList.toggle('on', on);
+    });
+    document.querySelectorAll('.fig').forEach(function (f) { f.classList.toggle('on', f.dataset.for === name); });
+  }
+  function fromHash(scroll) {
+    var n = location.hash.slice(1); if (names.indexOf(n) < 0) return false;
+    open(n); if (scroll) document.getElementById('menu').scrollIntoView(); return true;
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function (e) { e.preventDefault(); open(names[i]); history.replaceState(null, '', '#' + names[i]); });
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], k = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : d ? (i + d + tabs.length) % tabs.length : -1;
+      if (e.key === ' ') k = i;
+      if (k < 0) return; e.preventDefault(); tabs[k].focus(); tabs[k].click();
+    });
+  });
+  document.querySelectorAll('header nav a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var n = a.getAttribute('href').slice(1); if (names.indexOf(n) < 0) return;
+      e.preventDefault(); history.pushState(null, '', '#' + n); fromHash(true);
+    });
+  });
+  addEventListener('hashchange', function () { fromHash(true); });
+  addEventListener('popstate', function () { fromHash(false); });
+  open('features'); fromHash(true);
+})();
+// The base release, read from the public repository's GitHub Releases API (the same one the game's updater asks).
 (function () {
   var api = 'https://api.github.com/repos/krprojecthts/Bleach-HTS7-Releases/releases/tags/v1.02';
   var title = document.getElementById('rel-title'), meta = document.getElementById('rel-meta'), dl = document.getElementById('rel-download');
@@ -297,39 +500,10 @@ footer .legal { color: var(--muted); font-size: 12.5px; max-width: 760px; }
     var assets = (rel.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); });
     var asset = assets[0] || (rel.assets || [])[0];
     meta.textContent = rel.tag_name + (date ? ' · ' + date : '') + (asset ? ' · ' + asset.name + ' (' + (asset.size / 1048576).toFixed(0) + ' MB)' : '');
-    if (asset) dl.href = asset.browser_download_url;
+    if (asset) [dl, document.querySelector('[data-base]')].forEach(function (a) { a.href = asset.browser_download_url; });
   }).catch(function () {
     meta.textContent = 'See the releases page for the latest version.';
   });
-})();
-
-// Hell Butterflies drifting up the page (the game's own butterfly sprites); none with reduced motion.
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c = document.getElementById('particles'), g = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
-  var srcs = ['media/ui/butterfly_0.png', 'media/ui/butterfly_1.png'], imgs = [], flies = [], last = 0;
-  function size() { c.width = innerWidth * dpr; c.height = innerHeight * dpr; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
-  size(); addEventListener('resize', size);
-  function spawn(y) {
-    return { x: Math.random() * innerWidth, y: y === undefined ? innerHeight + 40 : y, s: 0.18 + Math.random() * 0.25, v: 8 + Math.random() * 18,
-             p: Math.random() * 6.28, f: 1.5 + Math.random() * 2, a: 0.25 + Math.random() * 0.35, i: Math.floor(Math.random() * srcs.length) };
-  }
-  srcs.forEach(function (u) { var im = new Image(); im.src = u; imgs.push(im); });
-  for (var k = 0; k < 14; k++) flies.push(spawn(Math.random() * innerHeight));
-  function step(t) {
-    var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
-    g.globalCompositeOperation = 'lighter';
-    flies.forEach(function (b, n) {
-      b.y -= b.v * dt; b.p += b.f * dt; b.x += Math.sin(b.p * 0.5) * 12 * dt;
-      if (b.y < -60) flies[n] = spawn();
-      var im = imgs[b.i]; if (!im.complete || !im.naturalWidth) return;
-      var flap = 0.55 + 0.45 * Math.abs(Math.sin(b.p * 2.2)), w = im.naturalWidth * b.s, h = im.naturalHeight * b.s;
-      g.save(); g.globalAlpha = b.a; g.translate(b.x, b.y); g.scale(flap, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
-    });
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
 })();
 </script>
 </body>
