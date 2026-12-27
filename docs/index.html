@@ -266,6 +266,7 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
 </style>
 </head>
 <body>
+<audio id="theme" src="media/infinity/menu_theme.mp3" loop preload="auto"></audio>
 <div class="wall" aria-hidden="true"><i></i><div class="waves"></div><canvas data-petals="22"></canvas></div>
 
 <header class="bar"><div>
@@ -450,7 +451,6 @@ footer .legal { color: var(--muted); font-size: 14px; max-width: 105ch; }
   </div>
 </main>
 
-<audio id="theme" src="media/infinity/menu_theme.mp3" loop preload="auto"></audio>
 
 <footer class="bar" id="legal"><div>
   <div class="wrap">
@@ -510,25 +510,28 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
   open('features'); fromHash(true);
 })();
 
-// The menu song. Browsers allow sound only after a click, tap or key press, so it starts with the first one.
+// The menu song. It plays as soon as the page loads where the browser allows it. Most browsers keep sound off until the
+// first click, tap or key press: the song is loaded ahead of the pictures, so it starts on that press, at once.
 // The button turns it off and the choice is kept. It waits while the video plays or the page is out of sight.
 (function () {
   var a = document.getElementById('theme'), b = document.getElementById('song'), tv = document.querySelector('.tv iframe');
   var want = true, video = false, armed = true, level = .35, fade = 0;
   try { want = localStorage.getItem('music') !== 'off'; } catch (e) {}
   function show() { var on = want && !a.paused; b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.title = !want ? 'Music: off' : video ? 'Music: paused for the video' : on ? 'Music: on (Aizen\u2019s Hall)' : 'Music: on (starts with your first click or key)'; }
+  function up() { clearInterval(fade); fade = setInterval(function () { a.volume = Math.min(level, a.volume + .07); if (a.volume >= level) clearInterval(fade); }, 30); }
   function run() {
     if (want && !video && !document.hidden) {
-      var p = a.play(); if (a.volume === 0 || a.paused) a.volume = 0;
-      if (p) p.then(function () { armed = false; clearInterval(fade); fade = setInterval(function () { a.volume = Math.min(level, a.volume + .02); if (a.volume >= level) clearInterval(fade); }, 50); show(); }, show);
+      if (a.paused) a.volume = .1;
+      var p = a.play(); if (p) p.then(function () { armed = false; up(); show(); }, show);
     } else { clearInterval(fade); a.pause(); a.volume = 0; show(); }
   }
-  a.volume = 0;
   b.addEventListener('click', function () {
-    want = !want || a.paused && !video; try { localStorage.setItem('music', want ? 'on' : 'off'); } catch (e) {} armed = false; run();
+    want = !want || a.paused && !video; try { localStorage.setItem('music', want ? 'on' : 'off'); } catch (e) {} run();
   });
-  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, function (e) { if (armed && want && !b.contains(e.target)) run(); }); });
-  document.addEventListener('visibilitychange', function () { if (!armed) run(); });
+  ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, function (e) {
+    var u = navigator.userActivation; if (armed && want && !(u && !u.hasBeenActive) && !b.contains(e.target)) run();
+  }, true); });
+  document.addEventListener('visibilitychange', run);
   function listen() { tv.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', 'https://www.youtube-nocookie.com'); }
   tv.addEventListener('load', function () { var n = 0, k = setInterval(function () { listen(); if (++n > 8) clearInterval(k); }, 500); });
   addEventListener('message', function (e) {
@@ -536,7 +539,7 @@ document.querySelectorAll('[data-compare]').forEach(function (box) {
     var d; try { d = JSON.parse(e.data); } catch (x) { return; }
     var s = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState;
     if (s === undefined || s === null) return;
-    var now = s === 1 || s === 3; if (now !== video) { video = now; if (!armed || video) run(); }
+    var now = s === 1 || s === 3; if (now !== video) { video = now; run(); }
   });
   show(); if (want) run();
 })();
